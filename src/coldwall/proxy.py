@@ -77,7 +77,7 @@ class ColdwallWallet:
 @contextmanager
 def disposable_vault(policy: Path | None = None) -> Iterator[ColdwallWallet]:
     with tempfile.TemporaryDirectory(prefix="cw-", dir="/tmp") as tmp:
-        command = [sys.executable, "-I", "-m", "coldwall.vault", tmp]
+        command = [sys.executable, "-E", "-P", "-m", "coldwall.vault", tmp]
         if policy:
             command += ["--policy", str(policy.resolve())]
         with subprocess.Popen(command, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL) as child:
