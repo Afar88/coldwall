@@ -1,14 +1,13 @@
 """Coldwall's shell and CI entry point."""
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
 
 from . import __version__
-from .audit import encode, verify_log
+from .audit import encode, verify_log_file
 from .policy import Policy
 from .scanner import Report, read_limited, scan_artifact, scan_environment, scan_pins
 
@@ -101,9 +100,8 @@ def main() -> int:
         if args.command == "demo":
             _demo(args)
         elif args.command == "verify":
-            rows = read_limited(args.file, 64 << 20).splitlines()
-            head = verify_log([json.loads(row) for row in rows], args.head)
-            print(f"VERIFIED {len(rows)} events · head {head}")
+            count, head = verify_log_file(args.file, args.head)
+            print(f"VERIFIED {count} events · head {head}")
             if not args.head:
                 print("No trusted head supplied; completeness and origin not established.")
         elif args.command == "vault":

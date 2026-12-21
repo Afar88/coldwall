@@ -98,17 +98,37 @@ def verify_event(event: dict, identity: dict) -> None:
         raise ValueError("invalid denial")
 
 
-def verify_log(events: list[dict], head: str | None = None) -> str:
-    if not events:
-        raise ValueError("empty audit log")
-    identity = events[0]["entry"]
+def verify_log(events, head: str | None = None) -> str:
+    identity = None
     previous = ZERO
+    index = 0
     for index, event in enumerate(events, 1):
         entry = event["entry"]
+        if identity is None:
+            identity = entry
         if entry["index"] != index or entry["previous"] != previous:
             raise ValueError("broken audit chain")
         verify_event(event, identity)
         previous = event["hash"]
+    if index == 0:
+        raise ValueError("empty audit log")
     if head is not None and head != previous:
         raise ValueError("retained head mismatch")
     return previous
+
+
+def verify_log_file(path: Path, head: str | None = None) -> tuple[int, str]:
+    if not path.is_file():
+        raise ValueError("expected a regular file")
+    count = 0
+
+    def _iter():
+        nonlocal count
+        with path.open("rb") as stream:
+            for line in stream:
+                if len(line) > 65536:
+                    raise ValueError("audit event exceeds line size limit")
+                count += 1
+                yield json.loads(line)
+
+    return count, verify_log(_iter(), head)
