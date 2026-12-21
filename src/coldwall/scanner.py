@@ -99,9 +99,15 @@ def scan_pins(text: str) -> Report:
     report = Report("Dependency list", "pins")
     text = text.removeprefix("\ufeff")
     for number, line in enumerate(text.splitlines(), 1):
-        line = re.sub(r"(?:^|\s+)#.*$", "", line).strip()
-        if not line:
+        line = line.strip()
+        if not line or line.startswith("#"):
             continue
+        pos = line.find("#")
+        while pos != -1:
+            if line[pos - 1].isspace():
+                line = line[:pos].rstrip()
+                break
+            pos = line.find("#", pos + 1)
         if number > MAX_PINS:
             report.add("LIMIT", "Too many lines")
             break
