@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090f">
+<meta name="description" content="Coldwall checks Bittensor dependencies before install and enforces operator policy before an unattended validator hotkey signs.">
+<meta name="og:title" content="Coldwall — a signing boundary for Bittensor validators">
+<meta name="og:image" content="/assets/wall.webp">
+<title>Coldwall — a signing boundary for Bittensor validators</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="Coldwall"><span class="mark" aria-hidden="true"><svg><use href="/assets/mark.svg"/></svg></span><span>Coldwall</span></a>
+  <nav>
+    <a class="navlink" href="#proof">Proof</a>
+    <a class="navlink" href="#boundary">Boundary</a>
+    <a class="navlink" href="https://github.com/Afar88/coldwall">GitHub<svg class="ic ext" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+    <a class="navlink button" href="/console">Open console <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
+  </nav>
+</header>
+<main>
+<section class="wrap hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">A SIGNING BOUNDARY FOR BITTENSOR VALIDATORS</p>
+    <h1>Untrusted validator code should never reach the key.</h1>
+    <p class="sub">Coldwall verifies Bittensor dependencies before installation and moves validator signing into an isolated process that enforces the operator’s subnet, recipient, concentration, freshness, and replay rules.</p>
+    <div class="hero-actions">
+      <a class="button" href="/console">Run the incident replay <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></a>
+      <a class="button plain slate" href="https://github.com/Afar88/coldwall"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>View repository</a>
+    </div>
+    <div class="hero-foot"><span><b>Submitted for:</b> 2026 Bittensor Global Hackathon</span><em></em><span>Track 2 · Developer Tools &amp; Infrastructure</span></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="glow"></div>
+    <img src="/assets/wall.webp" alt="" width="1536" height="1024">
+    <span class="layer"></span><span class="layer two"></span><span class="outflow"></span><span class="outflow"></span>
+    <span class="badge denied one"><b>CONCENTRATION</b>refused before signing</span>
+    <span class="badge denied two"><b>SUBNET SCOPE</b>18 ≠ pinned subnet 17</span>
+    <span class="badge ok"><b>40 / 35 / 25</b>cryptographically verified</span>
+  </div>
+</section>
+
+<section class="wrap" id="proof">
+  <div class="proof-grid">
+    <div>
+      <p class="eyebrow">THE INCIDENT PATH, VERIFIED</p>
+      <h2>One bad update should stop in two independent places.</h2>
+      <p class="sub">Package provenance can fail before installation. When it does not, validation still stops at a key that exposes no transfer, export, or coldkey operations.</p>
+      <p class="caption">The terminal below is a deterministic replay of this repository’s <code class="mono">coldwall demo</code>. The signer is disposable and nothing is broadcast.</p>
+    </div>
+    <div class="card terminal" data-terminal>
+      <div class="termbar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="term-body" aria-label="Recorded Coldwall demonstration transcript"></div>
+      <div class="chain" aria-label="Audit verification">
+        <i class="pass">entry hashes ✓</i><i class="pass">chain links ✓</i><i class="pass">audit seals ✓</i><i class="pass">hotkey signatures ✓</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="boundary">
+  <div class="split reverse">
+    <div>
+      <p class="eyebrow">THE SIGNING BOUNDARY</p>
+      <h2>Policy lives in the signer. The validator only carries public data.</h2>
+      <p class="sub">Validator code asks the daemon to sign exact prepared bytes. The daemon independently decodes the call, binds it to a pinned chain checkpoint, rejects out-of-scope requests, signs inside the vault, then emits a hash-linked audit event.</p>
+      <p class="caption"><b class="dim">Independent verification:</b> local encoding is cross-checked against Bittensor SDK v11.3.16 testnet metadata at runtime spec 601, checkpoint 8,712,632.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 720 390" role="img" aria-labelledby="flowtitle flowdesc" style="width:100%;height:auto">
+        <title id="flowtitle">Coldwall signing boundary</title><desc id="flowdesc">Untrusted validator, attacker, policy signer, and audit ledger.</desc>
+        <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="#70bdf2"/></marker><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#132438"/><stop offset="1" stop-color="#0a1420"/></linearGradient></defs>
+        <rect width="720" height="390" rx="18" fill="url(#bg)"/>
+        <g font-family="Manrope,Arial" font-size="14" font-weight="700" fill="#dceefa" text-anchor="middle">
+          <rect x="42" y="55" width="170" height="112" rx="16" fill="#172637" stroke="#42617e"/>
+          <text x="127" y="103">Validator process</text><text x="127" y="128" font-size="11" fill="#8ea8bb" font-weight="500">runs untrusted updates</text>
+          <rect x="42" y="236" width="170" height="72" rx="16" fill="#2a1c23" stroke="#9c4f5d"/>
+          <text x="127" y="271" fill="#ffadb6">Bad dependency</text><text x="127" y="293" font-size="11" fill="#caa0a5" font-weight="500">asks for transfer/export</text>
+          <rect x="365" y="105" width="205" height="150" rx="20" fill="#102f4c" stroke="#5eb7ff"/>
+          <rect x="382" y="122" width="50" height="86" rx="7" fill="#2a669c"/><rect x="437" y="122" width="50" height="86" rx="7" fill="#5aa5dc"/><rect x="492" y="122" width="50" height="86" rx="7" fill="#a5ddfa"/>
+          <text x="467" y="241">Coldwall signer</text><text x="467" y="268" font-size="11" fill="#9ed7ff" font-weight="500">hotkey never leaves this process</text>
+          <rect x="590" y="251" width="108" height="74" rx="14" fill="#13291f" stroke="#4da77b"/>
+          <text x="644" y="289" fill="#b9f1d4">audit ledger</text><text x="644" y="309" font-size="10" fill="#82b89a" font-weight="500">signed &amp; hash-linked</text>
+        </g>
+        <g fill="none" stroke-linecap="round">
+          <path d="M212 272 C280 272 283 205 361 194" stroke="#d94e61" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+          <path d="M212 112 C282 112 287 152 363 161" stroke="#70bdf2" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <path d="M570 220 C615 220 613 245 641 250" stroke="#70bdf2" stroke-width="2.5" marker-end="url(#arrow)"/>
+        </g>
+        <g font-family="IBM Plex Mono,monospace" font-size="10.5">
+          <rect x="221" y="186" width="105" height="24" rx="6" fill="#381e27"/><text x="273" y="202" fill="#ff93a0" text-anchor="middle">REFUSED</text>
+          <rect x="230" y="84" width="105" height="24" rx="6" fill="#102e4a"/><text x="282" y="100" fill="#99d6ff" text-anchor="middle">exact bytes</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="layers">
+  <p class="eyebrow">DEFENSE IN DEPTH</p>
+  <h2>Three independently useful layers.</h2>
+  <div class="services">
+    <article class="service">
+      <span class="svcicon" aria-hidden="true"><svg class="ic"><use href="/assets/icons.svg#box"/></svg></span>
+      <h3>Package gate</h3>
+      <p>Runs before installation or in CI. Does not install or execute a suspect release.</p>
+      <ul><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Exact pin hygiene and metadata checks</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>PyPI attestations pinned to Bittensor publishers</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Typosquat and bounded artifact inspection</li></ul>
+    </article>
+    <article class="service">
+      <span class="svcicon" aria-hidden="true"><svg class="ic"><use href="/assets/icons.svg#key"/></svg></span>
+      <h3>Policy signer</h3>
+      <p>Isolated Unix-socket daemon holding a disposable hotkey, with no key import or export.</p>
+      <ul><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Subnet, version key, recipient and cap rules</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Checkpoint payload binding and replay defense</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Scopes btauth/1 sender, receiver, route and freshness</li></ul>
+    </article>
+    <article class="service">
+      <span class="svcicon" aria-hidden="true"><svg class="ic"><use href="/assets/icons.svg#record"/></svg></span>
+      <h3>Proof &amp; incident console</h3>
+      <p>Every response is durable before signing and can be independently rechecked.</p>
+      <ul><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Hash-linked entries and sealed head</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Synthetic exercises, no vulnerable dependencies</li><li><svg class="ic"><use href="/assets/icons.svg#check"/></svg>Local console for operators and judges</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="deploy">
+  <div>
+    <p class="eyebrow">RUN IT YOURSELF</p>
+    <h2>Portable Python. Local by design.</h2>
+    <p class="sub">No API key, account, live chain submission, service setup, or external files are needed for the demo. The console serves the same repository you are viewing.</p>
+    <div class="cmds">
+      <div class="cmd"><span>pip install '.[server]'</span><button class="copy" data-copy="pip install '.[server]'" aria-label="Copy install command"><svg class="ic"><use href="/assets/icons.svg#copy"/></svg></button></div>
+      <div class="cmd"><span>coldwall serve</span><button class="copy" data-copy="coldwall serve" aria-label="Copy serve command"><svg class="ic"><use href="/assets/icons.svg#copy"/></svg></button></div>
+    </div>
+    <div class="hero-actions" style="justify-content:center"><a class="button" href="/console">Open the Security Console <svg class="ic"><use href="/assets/icons.svg#right"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="brand"><span class="mark" aria-hidden="true"><svg><use href="/assets/mark.svg"/></svg></span>Coldwall</div>
+  <div>Built for unattended validator operations · complements Bittensor Vault, SDK policies and scoped proxies.</div>
+  <div><a href="https://github.com/Afar88/coldwall">GitHub</a><a href="/console">Console</a></div>
+</footer>
+</body>
+</html>

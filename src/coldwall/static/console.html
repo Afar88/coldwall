@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090f">
+<meta name="description" content="Coldwall Security Console — local incident replay and signing-boundary laboratory.">
+<title>Security Console · Coldwall</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/console.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg><use href="/assets/mark.svg"/></svg></span><span>Coldwall</span><span class="dim small">/ console</span></a>
+  <nav>
+    <a class="navlink" href="/">Home</a>
+    <a class="navlink" href="https://github.com/Afar88/coldwall">GitHub<svg class="ic ext" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+  </nav>
+</header>
+<main class="console">
+  <aside class="rail" aria-label="Console sections">
+    <button class="rail-item active" data-view="lab"><svg class="ic"><use href="/assets/icons.svg#key"/></svg><div><b>Attack replay</b><span>Run ten independent signer scenarios</span></div></button>
+    <button class="rail-item" data-view="vote"><svg class="ic"><use href="/assets/icons.svg#tune"/></svg><div><b>Weight laboratory</b><span>Choose subnets and allocations</span></div></button>
+    <button class="rail-item" data-view="pins"><svg class="ic"><use href="/assets/icons.svg#box"/></svg><div><b>Pin checker</b><span>Paste a requirements file</span></div></button>
+    <div class="policy-note"><b>Daemon policy</b><dl id="policyvalues"></dl></div>
+  </aside>
+  <div class="panelgrid">
+    <div class="intro">
+      <div><h1>Security Console</h1><p>A disposable, local Ed25519 hotkey signs inside a separate process. Each exercise starts clean and no request leaves this machine.</p></div>
+      <div class="meta"><strong>Offline checkpoint</strong>testnet block 8,712,632<br>runtime spec 601 · no broadcast</div>
+    </div>
+
+    <section class="tile t12" data-panel="lab">
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#key"/></svg><h3>Incident replay</h3><span class="status" id="replaystatus">ready</span></div>
+      <div class="tpad">
+        <div class="splitbars" id="split" aria-label="Weight allocation"><b data-w="40">40%</b><b data-w="35">35%</b><b data-w="25">25%</b></div>
+        <div class="progress" aria-hidden="true"><i id="replaybar"></i></div>
+        <div class="choices">
+          <button class="choice" id="run"><b>Run replay</b><span>incidents, forbidden operations, signatures and replay</span></button>
+          <button class="choice" id="copyhead"><b>Retain head hash</b><span>copy the independently verifiable chain anchor</span></button>
+          <button class="choice" id="download"><b>Download audit</b><span>signed JSONL events from the replay</span></button>
+        </div>
+        <div class="verifiedline" id="verified" hidden><svg class="ic"><use href="/assets/icons.svg#check"/></svg><span>Audit chain and every allowed signature independently verified. Head: <code class="mono" id="head"></code></span></div>
+      </div>
+    </section>
+
+    <section class="tile t8" data-panel="lab">
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#record"/></svg><h3>Live signer ledger</h3></div>
+      <div class="log" id="events"><div class="empty"><svg class="ic"><use href="/assets/icons.svg#shield"/></svg>Run the replay to populate the signed ledger.</div></div>
+    </section>
+    <section class="tile t4" data-panel="lab">
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#box"/></svg><h3>Package checks</h3></div>
+      <div class="tpad" id="packagefindings"><div class="empty">No package scan yet.</div></div>
+    </section>
+
+    <section class="tile t5" data-panel="vote" hidden>
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#tune"/></svg><h3>Weight laboratory</h3><span class="status" id="votestatus">ready</span></div>
+      <div class="tpad">
+        <p class="small dim" style="margin-top:0">Each submission gets a fresh disposable signer. Values are normalized to 65,535 and checked against the daemon policy.</p>
+        <label class="field"><span>Subnet (pinned: 17)</span><input class="control" inputmode="numeric" type="number" min="1" max="65535" id="netuid" value="17"></label>
+        <div class="grid2">
+          <label class="field"><span>UID 7 share</span><input class="control" inputmode="numeric" type="number" min="0" max="65535" value="40"></label>
+          <label class="field"><span>UID 19 share</span><input class="control" inputmode="numeric" type="number" min="0" max="65535" value="35"></label>
+        </div>
+        <label class="field"><span>UID 42 share</span><input class="control" inputmode="numeric" type="number" min="0" max="65535" value="25"></label>
+        <button class="button" id="submitvote">Request signature <svg class="ic"><use href="/assets/icons.svg#right"/></svg></button>
+      </div>
+    </section>
+    <section class="tile t7" data-panel="vote" hidden>
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#shield"/></svg><h3>Decision</h3></div>
+      <div class="tpad" id="voteresult"><div class="empty"><svg class="ic"><use href="/assets/icons.svg#tune"/></svg>Set an allocation and request a signature.</div></div>
+    </section>
+
+    <section class="tile t5" data-panel="pins" hidden>
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#box"/></svg><h3>Dependency pin checker</h3><span class="status" id="pinstatus">ready</span></div>
+      <div class="tpad">
+        <label class="field"><span>requirements.txt</span><textarea class="control" id="pintext" spellcheck="false">bitensor==1.0.0
+bittensor==6.12.2
+bittensor==11.3.16</textarea></label>
+        <button class="button" id="scanpins">Check pins <svg class="ic"><use href="/assets/icons.svg#right"/></svg></button>
+        <p class="small dim">Artifact archive scanning is CLI-only in this demo; no uploaded code is executed here.</p>
+      </div>
+    </section>
+    <section class="tile t7" data-panel="pins" hidden>
+      <div class="thead"><svg class="ic"><use href="/assets/icons.svg#shield"/></svg><h3>Pin verdict</h3></div>
+      <div class="tpad" id="pinresult"><div class="empty"><svg class="ic"><use href="/assets/icons.svg#box"/></svg>Paste dependencies and check them.</div></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

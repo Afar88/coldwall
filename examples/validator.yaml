@@ -1,0 +1,10 @@
+role: validator
+netuid: 17
+allowed_uids: [7, 19, 42]
+max_share_bps: 4000
+version_key: 1
+receiver: 5D1zPoAtrRPDwRphfJr5BU5CafEzv2FpPZ7UgaDFPqBJU7Wc
+route: /score
+max_per_minute: 60
+checkpoint_height: 8712632
+checkpoint_hash: "98a5bc372a53b560d914cb7602f3c08999ca0cc20ac762138526af99ec7d6b78"
