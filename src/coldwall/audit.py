@@ -131,4 +131,5 @@ def verify_log_file(path: Path, head: str | None = None) -> tuple[int, str]:
                 count += 1
                 yield json.loads(line)
 
-    return count, verify_log(_iter(), head)
+    head_hash = verify_log(_iter(), head)
+    return count, head_hash

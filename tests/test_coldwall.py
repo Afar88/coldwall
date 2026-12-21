@@ -188,11 +188,17 @@ def test_policy_yaml_and_guard_rejections():
         assert wallet.request({"op": "http", "payload": old_payload.hex()})["entry"]["rule"] == "stale"
 
 
-def test_audit_log_detects_tampering():
+def test_audit_log_detects_tampering(tmp_path):
     result = demo.replay()
     events = result["events"]
     head = audit.verify_log(events, result["head"])
     assert head == result["head"]
+
+    log_file = tmp_path / "audit.jsonl"
+    log_file.write_bytes(b"".join(audit.encode(ev) + b"\n" for ev in events))
+    count, file_head = audit.verify_log_file(log_file, result["head"])
+    assert count == len(events)
+    assert file_head == result["head"]
 
     tampered = json.loads(json.dumps(events))
     tampered[0]["entry"]["reason"] = "modified"
