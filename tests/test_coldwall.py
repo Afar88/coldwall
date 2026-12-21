@@ -36,7 +36,8 @@ def test_pins_block_known_incidents_and_lookalikes():
 def test_pins_require_exact_pin_and_reject_empty_or_unpinned():
     assert scanner.scan_pins("bittensor>=11.0.0").verdict == "BLOCK"
     assert scanner.scan_pins("# comment only\n").verdict == "BLOCK"
-    clean = scanner.scan_pins("bittensor==11.3.16\n")
+    assert scanner.scan_pins("bittensor==11.3.16#not-a-comment\n").verdict == "BLOCK"
+    clean = scanner.scan_pins("\ufeffbittensor==11.3.16 # pinned\n")
     assert clean.verdict == "PASS"
     assert clean.checked == 1
 

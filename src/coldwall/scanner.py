@@ -97,8 +97,9 @@ def _check_identity(report: Report, name: str, version: Version | None) -> None:
 def scan_pins(text: str) -> Report:
     """A deliberately small manifest language; unsupported input never passes."""
     report = Report("Dependency list", "pins")
+    text = text.removeprefix("\ufeff")
     for number, line in enumerate(text.splitlines(), 1):
-        line = line.split("#", 1)[0].strip()
+        line = re.sub(r"(?:^|\s+)#.*$", "", line).strip()
         if not line:
             continue
         if number > MAX_PINS:
