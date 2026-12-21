@@ -5,6 +5,7 @@ import json
 import os
 import socketserver
 import stat
+import time
 from contextlib import closing
 from pathlib import Path
 
@@ -43,9 +44,27 @@ def _unique_pairs(pairs: list[tuple]) -> dict:
 class _Handler(socketserver.StreamRequestHandler):
     timeout = 2
 
+    def _read_frame(self) -> bytes:
+        deadline = time.monotonic() + self.timeout
+        buf = bytearray()
+        while len(buf) <= MAX_FRAME:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("request deadline exceeded")
+            self.connection.settimeout(remaining)
+            chunk = self.connection.recv(MAX_FRAME + 1 - len(buf))
+            if not chunk:
+                break
+            nl = chunk.find(b"\n")
+            if nl != -1:
+                buf.extend(chunk[: nl + 1])
+                return bytes(buf)
+            buf.extend(chunk)
+        raise ValueError("frame")
+
     def handle(self) -> None:
         try:
-            frame = self.rfile.readline(MAX_FRAME + 1)
+            frame = self._read_frame()
             if len(frame) > MAX_FRAME or not frame.endswith(b"\n"):
                 raise ValueError("frame")
             request = json.loads(frame, object_pairs_hook=_unique_pairs)
