@@ -17,7 +17,7 @@ dependencies = [
     "base58==2.1.1",
     "cryptography>=47,<52",
     "packaging>=24",
-    "pypi-attestations==0.0.32",
+    "pypi-attestations==0.0.31",
     "PyYAML>=6.0.1,<7",
 ]
 
