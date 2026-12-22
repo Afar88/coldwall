@@ -4,6 +4,8 @@
 
 Built for the **2026 Bittensor Global Hackathon** (Track 2 — Developer Tools & Infrastructure).
 
+**Demo Video (with voiceover):** [Watch on YouTube](https://youtu.be/AAOprJZahr8)
+
 ![Coldwall Security Console — Verified 10-Event Incident Replay and Package Checks](docs/images/console-replay.png)
 
 ---
